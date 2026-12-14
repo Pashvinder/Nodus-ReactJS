@@ -54,9 +54,6 @@ export function getHomeNavLinks(role) {
       { to: '/me/profile', label: 'Profile' },
     ];
   }
-  if (role === 'admin') {
-    return [...STAFF_LINKS, ADMIN_EXTRA];
-  }
   return STAFF_LINKS;
 }
 
