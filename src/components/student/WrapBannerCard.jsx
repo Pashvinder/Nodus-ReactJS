@@ -3,14 +3,13 @@
  * Course concept: Conditional badge, React Router Link with return location state.
  */
 import { Link, useLocation } from 'react-router-dom';
-import { Play, Disc3 } from 'lucide-react';
+import { Disc3 } from 'lucide-react';
 import '../../styles/WrapBanner.css';
 
 function WrapBannerCard({ studentId, latestSem, hasPending = false, isSelf = false }) {
   const location = useLocation();
   if (!latestSem) return null;
 
-  const semTo = isSelf ? `/me/wrapped/${latestSem}` : `/wrapped/${studentId}/${latestSem}`;
   const journeyTo = isSelf ? '/me/wrapped/all' : `/wrapped/${studentId}/all`;
   const returnState = { from: `${location.pathname}${location.search || ''}` };
 
@@ -28,12 +27,8 @@ function WrapBannerCard({ studentId, latestSem, hasPending = false, isSelf = fal
       </div>
 
       <div className="wrap-banner-actions">
-        <Link to={semTo} state={returnState} className="wrap-banner-cta">
-          <Play size={15} aria-hidden="true" />
-          <span>Play wrapped</span>
-        </Link>
         <Link to={journeyTo} state={returnState} className="wrap-banner-secondary">
-          <span>Full journey</span>
+          <span>Semester wrapped</span>
         </Link>
       </div>
     </section>
