@@ -100,7 +100,13 @@ function Career() {
         </Button>
       </header>
 
-      <div className="card career-controls-card">
+      <form
+        className="card career-controls-card"
+        onSubmit={(e) => {
+          e.preventDefault();
+          loadPrediction();
+        }}
+      >
         <div className="career-select">
           <Select
             id="career-student"
@@ -119,7 +125,7 @@ function Career() {
             placeholder="Roll no."
           />
         </div>
-        <Button type="button" variant="primary" onClick={loadPrediction} disabled={!selectedStudent || isLoading}>
+        <Button type="submit" variant="primary" disabled={!selectedStudent || isLoading}>
           {isLoading ? 'Analyzing...' : 'Analyze'}
         </Button>
         {selectedStudent && (
@@ -134,7 +140,7 @@ function Career() {
             )}
           </div>
         )}
-      </div>
+      </form>
 
       {!selectedStudent && !isLoading && (
         <EmptyState title="No student selected" description="Pick a student or enter roll no." />
