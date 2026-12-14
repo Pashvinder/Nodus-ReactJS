@@ -85,26 +85,6 @@ function Teammates() {
             </Button>
           </div>
         </form>
-
-        <div className="teammates-examples">
-          <span className="teammates-examples-label">Try an example:</span>
-          <div className="teammates-chips">
-            {SAMPLE_IDEAS.map((idea) => (
-              <button
-                key={idea}
-                type="button"
-                className="teammates-chip"
-                onClick={() => {
-                  setProjectIdea(idea);
-                  setInputError('');
-                  runSearch(idea);
-                }}
-              >
-                {idea}
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
 
       {isLoading && <Loader message="Finding best teammates..." />}

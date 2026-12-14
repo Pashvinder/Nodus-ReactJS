@@ -40,8 +40,6 @@ function Footer() {
         </div>
 
         <div className="site-footer-bottom">
-          <span>Built by Pashvinder Dhiman</span>
-          <span className="site-footer-dot" aria-hidden="true">·</span>
           <a
             href="https://github.com/Pashvinder/Noduc-react"
             target="_blank"
