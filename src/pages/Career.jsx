@@ -69,7 +69,7 @@ function Career() {
       setResult(null);
       return;
     }
-    const match = students.find((s) => String(s.rollNumber || '').toLowerCase() === trimmed);
+    const match = students.find((s) => String(s.rollNo || '').trim().toLowerCase() === trimmed);
     if (match) {
       setSelectedId(String(match.id));
       setResult(null);
@@ -83,7 +83,7 @@ function Career() {
     const id = e.target.value;
     setSelectedId(id);
     const match = students.find((s) => String(s.id) === id);
-    setRollQuery(match?.rollNumber ? String(match.rollNumber) : '');
+    setRollQuery(match?.rollNo ? String(match.rollNo) : '');
     setResult(null);
   };
 
