@@ -2,7 +2,7 @@
  * Career Path Predictor page powered by the Groq API.
  * Course concept: useEffect, async/await, loading/error/empty states, third-party API.
  */
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { useStudents } from '../context/StudentContext.jsx';
 import { predictCareer } from '../services/groq.js';
@@ -41,10 +41,6 @@ function Career() {
     }
   }, [selectedStudent]);
 
-  useEffect(() => {
-    loadPrediction();
-  }, [loadPrediction]);
-
   if (students.length === 0) {
     return (
       <section className="page-section">
@@ -76,6 +72,7 @@ function Career() {
     const match = students.find((s) => String(s.rollNumber || '').toLowerCase() === trimmed);
     if (match) {
       setSelectedId(String(match.id));
+      setResult(null);
     } else {
       setSelectedId('');
       setResult(null);
@@ -87,7 +84,7 @@ function Career() {
     setSelectedId(id);
     const match = students.find((s) => String(s.id) === id);
     setRollQuery(match?.rollNumber ? String(match.rollNumber) : '');
-    if (!id) setResult(null);
+    setResult(null);
   };
 
   return (
@@ -122,6 +119,9 @@ function Career() {
             placeholder="Roll no."
           />
         </div>
+        <Button type="button" variant="primary" onClick={loadPrediction} disabled={!selectedStudent || isLoading}>
+          {isLoading ? 'Analyzing...' : 'Analyze'}
+        </Button>
         {selectedStudent && (
           <div className="career-student-summary">
             <span className="tabular-nums">
