@@ -21,7 +21,7 @@ import '../styles/Login.css';
 
 const ACCOUNT_TYPES = [
   { value: 'student', label: 'Student' },
-  { value: 'viewer', label: 'User' },
+  { value: 'viewer', label: 'Faculty' },
   { value: 'admin', label: 'Admin' },
 ];
 
@@ -99,7 +99,7 @@ function Signup() {
         <header className="login-header">
           <Link to="/" className="login-brand-row" aria-label="Nodus home"><Logo size={30} /></Link>
           <h1 className="login-title">Create account</h1>
-          <p className="login-subtitle">Join as Student, User, or Admin</p>
+          <p className="login-subtitle">Join as Student, Faculty, or Admin</p>
         </header>
 
         {infoMessage ? (

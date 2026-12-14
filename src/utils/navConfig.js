@@ -31,9 +31,6 @@ const ADMIN_EXTRA = { to: '/admin/users', label: 'Faculty', icon: ShieldCheck };
 const STAFF_PROFILE_LINK = { to: '/account', label: 'My Profile', icon: User };
 
 export function getDrawerLinks(role) {
-  if (role === 'admin') {
-    return [...STAFF_LINKS, ADMIN_EXTRA, STAFF_PROFILE_LINK];
-  }
   if (role === 'student') {
     return [
       { to: '/me', label: 'Overview', icon: LayoutDashboard },
