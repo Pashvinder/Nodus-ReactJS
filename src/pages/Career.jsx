@@ -7,6 +7,7 @@ import { RefreshCw } from 'lucide-react';
 import { useStudents } from '../context/StudentContext.jsx';
 import { predictCareer } from '../services/groq.js';
 import Select from '../components/Select.jsx';
+import Input from '../components/Input.jsx';
 import Button from '../components/Button.jsx';
 import Loader from '../components/Loader.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
@@ -15,12 +16,13 @@ import '../styles/Career.css';
 
 function Career() {
   const { students } = useStudents();
-  const [selectedId, setSelectedId] = useState(students[0] ? String(students[0].id) : '');
+  const [selectedId, setSelectedId] = useState('');
+  const [rollQuery, setRollQuery] = useState('');
   const [result, setResult] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
-  const selectedStudent = students.find((s) => String(s.id) === selectedId) || students[0];
+  const selectedStudent = students.find((s) => String(s.id) === selectedId) || null;
 
   const loadPrediction = useCallback(async () => {
     if (!selectedStudent) {
@@ -52,12 +54,41 @@ function Career() {
     );
   }
 
-  const options = students.map((s) => ({ value: String(s.id), label: `${s.name} (${s.branch})` }));
+  const options = [
+    { value: '', label: 'Select student' },
+    ...students.map((s) => ({ value: String(s.id), label: `${s.name} (${s.branch})` })),
+  ];
   const roles = result && Array.isArray(result.roles) ? result.roles : [];
   const gaps = result && Array.isArray(result.skillGaps) ? result.skillGaps : [];
-  const topSkills = Array.isArray(selectedStudent.skills)
+  const topSkills = selectedStudent && Array.isArray(selectedStudent.skills)
     ? selectedStudent.skills.slice(0, 4).map((s) => s.name)
     : [];
+
+  const handleRollChange = (e) => {
+    const val = e.target.value;
+    setRollQuery(val);
+    const trimmed = val.trim().toLowerCase();
+    if (!trimmed) {
+      setSelectedId('');
+      setResult(null);
+      return;
+    }
+    const match = students.find((s) => String(s.rollNumber || '').toLowerCase() === trimmed);
+    if (match) {
+      setSelectedId(String(match.id));
+    } else {
+      setSelectedId('');
+      setResult(null);
+    }
+  };
+
+  const handleSelectChange = (e) => {
+    const id = e.target.value;
+    setSelectedId(id);
+    const match = students.find((s) => String(s.id) === id);
+    setRollQuery(match?.rollNumber ? String(match.rollNumber) : '');
+    if (!id) setResult(null);
+  };
 
   return (
     <section className="page-section">
@@ -66,7 +97,7 @@ function Career() {
           <h1>Career Path Predictor</h1>
           <p className="career-subtitle">Role recommendations and skill gaps based on student profile</p>
         </div>
-        <Button variant="secondary" size="small" onClick={loadPrediction} disabled={isLoading}>
+        <Button variant="secondary" size="small" onClick={loadPrediction} disabled={!selectedStudent || isLoading}>
           <RefreshCw size={15} />
           <span>{isLoading ? 'Analyzing...' : 'Refresh Analysis'}</span>
         </Button>
@@ -77,22 +108,37 @@ function Career() {
           <Select
             id="career-student"
             label="Pick a student"
-            value={String(selectedStudent.id)}
-            onChange={(e) => setSelectedId(e.target.value)}
+            value={selectedId}
+            onChange={handleSelectChange}
             options={options}
           />
         </div>
-        <div className="career-student-summary">
-          <span className="tabular-nums">
-            <strong>{selectedStudent.branch}</strong> · Sem {selectedStudent.semester} · CGPA {selectedStudent.cgpa}
-          </span>
-          {topSkills.length > 0 && (
-            <span className="career-skills-preview">
-              Skills: {topSkills.join(', ')}
-            </span>
-          )}
+        <div className="career-select">
+          <Input
+            id="career-roll"
+            label="Roll no."
+            value={rollQuery}
+            onChange={handleRollChange}
+            placeholder="Roll no."
+          />
         </div>
+        {selectedStudent && (
+          <div className="career-student-summary">
+            <span className="tabular-nums">
+              <strong>{selectedStudent.branch}</strong> · Sem {selectedStudent.semester} · CGPA {selectedStudent.cgpa}
+            </span>
+            {topSkills.length > 0 && (
+              <span className="career-skills-preview">
+                Skills: {topSkills.join(', ')}
+              </span>
+            )}
+          </div>
+        )}
       </div>
+
+      {!selectedStudent && !isLoading && (
+        <EmptyState title="No student selected" description="Pick a student or enter roll no." />
+      )}
 
       {isLoading && <Loader message="Analyzing student profile..." />}
       {errorMessage && <ErrorMessage message={errorMessage} onRetry={loadPrediction} />}
