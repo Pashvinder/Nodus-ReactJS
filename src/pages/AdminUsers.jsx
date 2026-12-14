@@ -66,7 +66,7 @@ function AdminUsers() {
     <section className="page-section">
       <header className="page-header">
         <div>
-          <h1>Users</h1>
+          <h1>Faculty</h1>
           <p className="student-portal-meta">Manage account roles</p>
         </div>
       </header>

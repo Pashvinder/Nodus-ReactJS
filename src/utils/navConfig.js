@@ -27,7 +27,7 @@ const STAFF_LINKS = [
   { to: '/teammates', label: 'Teammates', icon: UserPlus },
 ];
 
-const ADMIN_EXTRA = { to: '/admin/users', label: 'Users', icon: ShieldCheck };
+const ADMIN_EXTRA = { to: '/admin/users', label: 'Faculty', icon: ShieldCheck };
 const STAFF_PROFILE_LINK = { to: '/account', label: 'My Profile', icon: User };
 
 export function getDrawerLinks(role) {
