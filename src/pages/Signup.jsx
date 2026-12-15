@@ -119,7 +119,7 @@ function Signup() {
               onFileSelect={setAvatarFile}
               deferUpload
               required
-              helperText="Required for all accounts (PNG, JPEG, or WebP, max 1 MB)"
+              helperText="Required for all accounts (PNG, JPEG, or WebP, max 5 MB)"
               disabled={isSubmitting}
             />
 

@@ -88,7 +88,7 @@ function StudentProfileEdit() {
           name={student.name}
           onChange={setPhoto}
           disabled={isSaving}
-          helperText="PNG, JPEG, or WebP (max 1 MB)"
+          helperText="PNG, JPEG, or WebP (max 5 MB)"
         />
       </section>
 

@@ -5,7 +5,7 @@
 import { supabase, isSupabaseConfigured } from './supabase.js';
 
 const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
-const MAX_FILE_BYTES = 1024 * 1024;
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const MAX_DIMENSION = 256;
 const TARGET_DATA_URL_LENGTH = 130000;
 
@@ -17,7 +17,7 @@ export function validatePhotoFile(file) {
     return 'Use PNG, JPEG, or WebP.';
   }
   if (file.size > MAX_FILE_BYTES) {
-    return 'Max file size is 1 MB.';
+    return 'Max file size is 5 MB.';
   }
   return '';
 }

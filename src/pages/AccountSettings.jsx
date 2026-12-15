@@ -92,7 +92,7 @@ function AccountSettings() {
           name={accountName}
           onChange={setAvatarUrl}
           disabled={isSaving}
-          helperText="PNG, JPEG, or WebP (max 1 MB)"
+          helperText="PNG, JPEG, or WebP (max 5 MB)"
         />
       </section>
 
